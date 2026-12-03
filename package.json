@@ -1,6 +1,6 @@
 {
   "name": "dynamodb-ts-model",
-  "version": "2.12.2",
+  "version": "2.13.0",
   "description": "A DynamoDB model/client with full TypeScript typings",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -14,7 +14,6 @@
   "author": "Henrik Hall <henrik.hall2@gmail.com>",
   "license": "MIT",
   "private": false,
-
   "devDependencies": {
     "@types/jest": "^26.0.22",
     "@types/node": "^14.14.37",
