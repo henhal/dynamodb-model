@@ -137,6 +137,7 @@ export function createUpdateRequest<T extends Item, K extends KeyAttributes<T>, 
     UpdateExpression: buildUpdateExpression(attributes, attr),
     ConditionExpression: conditions && buildConditionExpression(conditions, attr),
     ReturnConsumedCapacity: getReturnedConsumedCapacity(model),
+    ReturnValuesOnConditionCheckFailure: 'ALL_OLD',
     ...attr,
   };
 }
