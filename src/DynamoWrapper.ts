@@ -48,6 +48,10 @@ function truncate(data: unknown): unknown {
   }
 }
 
+function isConsumedCapacity(x: any): x is ConsumedCapacity {
+  return typeof x?.TableName === 'string';
+}
+
 export abstract class DynamoWrapper {
   constructor(readonly client: DynamoClient, readonly name?: string) {
   }
@@ -66,6 +70,7 @@ export abstract class DynamoWrapper {
     try {
       this.logger?.debug({input: truncate(input)}, `DynamoDB ${command} input`);
       const output = await executor(this.client.dc, cmd);
+
       if ('ConsumedCapacity' in output) {
         this.logConsumedCapacity(command, output.ConsumedCapacity);
       }
@@ -77,12 +82,12 @@ export abstract class DynamoWrapper {
     }
   }
 
-  private logConsumedCapacity(command: string, consumedCapacity: ConsumedCapacity | ConsumedCapacity[] = []): void {
+  private logConsumedCapacity(command: string, consumedCapacity: unknown = []): void {
     const type = getCommandType(command);
     const items = Array.isArray(consumedCapacity) ? consumedCapacity : [consumedCapacity];
     const tableMetrics = this.client.getTableMetrics();
 
-    for (const item of items) {
+    for (const item of items.filter(isConsumedCapacity)) {
       const {
         TableName: tableName,
         CapacityUnits: cu,
